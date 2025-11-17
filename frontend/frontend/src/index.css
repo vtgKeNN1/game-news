@@ -1,0 +1,98 @@
+@import "tailwindcss";
+/* Кастомный скроллбар для всего сайта */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #8b5cf6 100%);
+  border-radius: 10px;
+  border: 2px solid #1f2937;
+  background-size: 200% 100%;
+  animation: gradientShift 3s ease infinite;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #ec4899 100%);
+  transform: scale(1.1);
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-corner {
+  background: #111827;
+}
+
+/* Для Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #8b5cf6 #1f2937;
+}
+
+/* Анимация градиента */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Плавный скролл для всего сайта */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Стиль для скроллбара в светлых областях */
+.light-scrollbar::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #f3f4f6 0%, #e5e7eb 100%);
+}
+
+.light-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+  border: 2px solid #f3f4f6;
+}
+
+/* Стиль для скроллбара в карточках */
+.card-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.card-scrollbar::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.card-scrollbar::-webkit-scrollbar-thumb {
+  background: #c7d2fe;
+  border-radius: 4px;
+}
+
+.card-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #a5b4fc;
+}
+
+
+
+/* Параллакс эффект для основного контента */
+.main-content {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Эффект при скролле для карточек */
+.news-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-5px) scale(1.02);
+}
